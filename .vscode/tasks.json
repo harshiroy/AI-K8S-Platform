@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install Flask App Dependencies",
+      "type": "shell",
+      "command": "py -m pip install -r app/requirements.txt",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Flask App",
+      "type": "shell",
+      "command": "$env:PORT='5050'; py app/app.py",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
