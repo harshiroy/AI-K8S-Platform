@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Kubernetes Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <header class="header">
+          <div>
+            <p class="eyebrow">AI Kubernetes Assistant</p>
+            <h1>Cluster troubleshooting chat</h1>
+          </div>
+          <a class="metrics-link" href="/metrics-json">Metrics JSON</a>
+        </header>
+
+        <div id="chatHistory" class="chat-history" aria-live="polite">
+          <article class="message assistant">
+            <span class="label">AI</span>
+            <p>Ask me about pods, HPA scaling, Prometheus, Grafana, CPU usage, restarts, or cluster health.</p>
+          </article>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <input
+            id="messageInput"
+            type="text"
+            placeholder="Why is my HPA not scaling?"
+            autocomplete="off"
+            required
+          >
+          <button id="sendButton" type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+  </body>
+</html>

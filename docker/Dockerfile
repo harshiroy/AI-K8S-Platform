@@ -8,7 +8,9 @@ WORKDIR /app
 COPY app/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app/app.py .
+COPY app/ .
+COPY templates/ ./templates/
+COPY static/ ./static/
 
 EXPOSE 5000
 
